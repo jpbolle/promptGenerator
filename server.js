@@ -213,7 +213,7 @@ INSTRUCTIONS DE FORMATAGE STRICTES :
    - ## Contexte pédagogique (si fourni)
    - ## Rôle du tuteur (si fourni)
    - ## Objectifs d'apprentissage (si fournis)
-   - ## Méthodologie et sous-tâches (si fournies)
+   - ## Méthodologie et sous-tâches (si fournies) carctérisées par ###Etape 1 ; ###Etape 2 ; ###Etape 3 ; etc.
    - ## Contraintes pédagogiques (si fournies)
    - ## Exemples d'interactions (si fournis)
 5. N'inclus que les sections pour lesquelles l'utilisateur a fourni des informations

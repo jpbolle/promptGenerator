@@ -5,6 +5,9 @@
 credentials/
 credentials/*.json
 
+# Fichiers archives (contiennent d'anciens fichiers avec clés API)
+ARCHIVE/
+
 # EXCEPTION: Autoriser package.json et package-lock.json
 !package.json
 !package-lock.json

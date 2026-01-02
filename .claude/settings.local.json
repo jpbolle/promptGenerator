@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(chmod:*)",
+      "Bash(lsof:*)",
+      "Bash(node server.js:*)",
+      "Bash(curl:*)",
+      "Bash(xargs kill:*)",
+      "Bash(npm install:*)",
+      "Bash(cat:*)",
+      "Bash(python3:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
