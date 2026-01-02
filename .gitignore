@@ -1,0 +1,27 @@
+# Fichiers de configuration locaux
+.env
+
+# Clés de service Google Cloud (TRÈS SENSIBLE - NE JAMAIS COMMITER)
+credentials/
+credentials/*.json
+
+# EXCEPTION: Autoriser package.json et package-lock.json
+!package.json
+!package-lock.json
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
