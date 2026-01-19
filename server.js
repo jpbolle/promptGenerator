@@ -46,8 +46,8 @@ async function getSecret(secretName) {
 const ClaudeAPI = {
   config: {
     apiUrl: 'https://api.anthropic.com/v1/messages',
-    model: 'claude-3-haiku-20240307',
-    maxTokens: 1000,
+    model: 'claude-sonnet-4-5-20250929',
+    maxTokens: 2000,
     temperature: 0.7
   },
 
