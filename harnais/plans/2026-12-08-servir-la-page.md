@@ -1,6 +1,6 @@
 # 2026-12-08 — Servir la page proprement en production
 
-- **Statut** : proposé — points tranchés, en attente de validation
+- **Statut** : proposé → validé le 2026-12-08 → livré le 2026-12-08
 - **Demande initiale** : chantier « Maintenant » de `roadmap.md`, à la suite de l'incident du
   2026-12-08 (clé Google téléchargeable, interface qui ne se déploie plus).
 

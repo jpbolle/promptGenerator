@@ -11,20 +11,20 @@
 
 ## Gotchas actifs
 
-- Chantier « servir la page » codé et testé en local, **pas encore déployé** : tant que l'étape
-  VPS du plan n'est pas faite, la production garde l'ancien `index.html` retouché et publie
-  encore tout le dossier.
+- Aucun. Copie de secours de l'ancienne page retouchée : `/root/promptGenerator-index.html.bak`
+  sur le VPS (à supprimer quand on est sûr de ne plus en avoir besoin).
 
 ## TODOs
 
 - Mac Studio : supprimer `credentials/service-account-key.json` (clé morte), passer le `.env`
   à `USE_SECRET_MANAGER=false` + nouvelle `CLAUDE_API_KEY`, activer le hook
   (`git config core.hooksPath harnais/hooks`).
-- Déployer le chantier (étape 6 du plan `harnais/plans/2026-12-08-servir-la-page.md`), puis
-  retirer l'entrée « Maintenant » de `roadmap.md`.
 
 ## Historique
 
+- 2026-12-08 — Chantier « servir la page » livré (plan `2026-12-08-servir-la-page.md`) :
+  `index-dev.html` → `index.html`, adresse de l'API calculée depuis la page, seuls la page et
+  `assets/` publiés ; vérifié en ligne (code, doc et `.git/` en 404).
 - 2026-12-08 — Modèle Sonnet 4.5 retiré le 2026-11-30 → app en panne 8 jours ; passage à
   Haiku 5.5 / Sonnet 5.5 par type de prompt, déployé. Clé Google découverte téléchargeable
   (`express.static`) : déplacée, révoquée ; clé Claude remplacée ; Secret Manager abandonné en

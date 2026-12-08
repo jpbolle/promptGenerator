@@ -5,11 +5,7 @@
 
 ## Maintenant
 
-- **Servir la page proprement en production** — aujourd'hui `index.html` est retouché à la
-  main sur le VPS (l'interface ne se déploie plus) et `server.js` publie tout le dossier du
-  projet (une clé Google y a été exposée le 2026-12-08). Résultat attendu : un `git pull`
-  met à jour l'interface, et seuls la page et `assets/` sont publiés.
-  Plan : [`harnais/plans/2026-12-08-servir-la-page.md`](./harnais/plans/2026-12-08-servir-la-page.md).
+- *(rien en cours — prochain chantier à choisir dans « Ensuite »)*
 
 ## Ensuite
 
