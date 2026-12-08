@@ -46,9 +46,25 @@ async function getSecret(secretName) {
 const ClaudeAPI = {
   config: {
     apiUrl: 'https://api.anthropic.com/v1/messages',
-    model: 'claude-sonnet-4-5-20250929',
-    maxTokens: 2000,
-    temperature: 0.7
+    // Un modèle par type de prompt : Haiku (bon marché) pour les prompts simples,
+    // Sonnet (plus capable) pour les prompts longs et structurés.
+    // Pas de « temperature » : ces deux modèles refusent ce paramètre (erreur 400).
+    models: {
+      classique: 'claude-haiku-5-5',
+      image: 'claude-haiku-5-5',
+      tutorbot: 'claude-sonnet-5-5',
+      webapp: 'claude-sonnet-5-5'
+    },
+    defaultModel: 'claude-haiku-5-5', // route de test, type inconnu
+    // Les modèles « réfléchissent » avant de répondre, et cette réflexion compte
+    // dans max_tokens : on laisse de la marge pour ne pas couper le prompt généré.
+    maxTokens: 4000,
+    // Profondeur de réflexion : low (moins cher) | medium | high
+    effort: 'medium'
+  },
+
+  getModel(promptType) {
+    return this.config.models[promptType] || this.config.defaultModel;
   },
 
   async getApiKey() {
@@ -73,29 +89,40 @@ const ClaudeAPI = {
     return apiKey;
   },
 
-  async callClaude(systemPrompt, userPrompt) {
+  async callClaude(systemPrompt, userPrompt, promptType) {
     try {
       const apiKey = await this.getApiKey();
+      const model = this.getModel(promptType);
+
+      const headers = {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01'
+      };
+      const body = {
+        model,
+        max_tokens: this.config.maxTokens,
+        output_config: { effort: this.config.effort },
+        system: systemPrompt,
+        messages: [
+          {
+            role: "user",
+            content: userPrompt
+          }
+        ]
+      };
+
+      // Sonnet 5.5 : si ses filtres de sécurité refusent la demande, l'API la relance
+      // d'elle-même sur un modèle de secours (Haiku n'offre pas ce mécanisme).
+      if (model.startsWith('claude-sonnet')) {
+        headers['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+        body.fallbacks = 'default';
+      }
 
       const response = await fetch(this.config.apiUrl, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01'
-        },
-        body: JSON.stringify({
-          model: this.config.model,
-          max_tokens: this.config.maxTokens,
-          temperature: this.config.temperature,
-          system: systemPrompt,
-          messages: [
-            {
-              role: "user",
-              content: userPrompt
-            }
-          ]
-        })
+        headers,
+        body: JSON.stringify(body)
       });
 
       if (!response.ok) {
@@ -105,11 +132,18 @@ const ClaudeAPI = {
 
       const responseData = await response.json();
 
-      if (!responseData.content || !responseData.content[0] || !responseData.content[0].text) {
-        throw new Error('Réponse API Claude invalide');
+      // Refus par les filtres de sécurité du modèle (réponse 200, mais sans texte)
+      if (responseData.stop_reason === 'refusal') {
+        throw new Error(`Requête refusée par Claude (${responseData.stop_details?.category || 'sans catégorie'})`);
       }
 
-      return responseData.content[0].text;
+      // La réponse peut commencer par des blocs « thinking » : on cherche le bloc texte
+      const textBlock = (responseData.content || []).find(block => block.type === 'text' && block.text);
+      if (!textBlock) {
+        throw new Error(`Réponse API Claude invalide (stop_reason: ${responseData.stop_reason})`);
+      }
+
+      return textBlock.text;
 
     } catch (error) {
       console.error('Erreur appel Claude API:', error);
@@ -355,7 +389,7 @@ Consigne : Génère un prompt complet, optimisé et prêt à utiliser en intégr
     }
 
     const systemPrompt = this.systemPrompts[promptType];
-    const generatedPrompt = await ClaudeAPI.callClaude(systemPrompt, userPrompt);
+    const generatedPrompt = await ClaudeAPI.callClaude(systemPrompt, userPrompt, promptType);
 
     return this.postProcessPrompt(generatedPrompt, promptType);
   }

@@ -35,8 +35,8 @@ promptGenerator/
   - `GET /api` - Health check
   - `GET /api/test-claude` - Test connexion API
   - `POST /api` - Génération de prompt
-- **Modèle Claude:** `claude-sonnet-4-5-20250929`
-- **Paramètres:** max_tokens=2000, temperature=0.7
+- **Modèles Claude:** `claude-haiku-5-5` (classique, image) et `claude-sonnet-5-5` (tutorbot, webapp) — effort `medium`, sans `temperature`
+- **Paramètres:** max_tokens=4000, effort=medium
 
 ### index-dev.html
 Frontend monolithique avec modules JavaScript intégrés:
@@ -94,7 +94,7 @@ npm start            # Démarrage production
 - **Ajouter un type de prompt:** Modifier `systemPrompts` dans server.js + ajouter onglet dans index-dev.html
 - **Modifier un system prompt:** Éditer `server.js` section `systemPrompts`
 - **Ajouter un champ de formulaire:** Modifier le HTML de l'onglet concerné + `buildUserPrompt()`
-- **Changer le modèle Claude:** Modifier `model` dans `ClaudeAPI.callClaude()`
+- **Changer le modèle Claude:** Modifier `models` dans `ClaudeAPI.config` (server.js), un modèle par type de prompt
 
 ## Dépendances principales
 
