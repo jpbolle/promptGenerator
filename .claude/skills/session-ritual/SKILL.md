@@ -65,9 +65,7 @@ Déclencheurs : « fin de session », « on arrête là », « clôture ».
 6. **Rappels conditionnels** :
    - Nouvelle variable d'environnement ? → à ajouter à la main dans le `.env` du VPS.
    - Un fichier de clé ou un export créé pendant la séance ? → hors du dossier du projet
-     (tout le dossier est publié) et non suivi par git.
-   - `index-dev.html` modifié ? → l'interface ne part pas en production tant que le chantier
-     `index.html` de `roadmap.md` n'est pas livré : le redire.
+     (règle de `AGENTS.md`) et non suivi par git.
 7. **Proposer le déploiement** (skill `/deploiement`) **et donner la commande VPS** — elle fait
    partie du compte rendu de fin de session dès que du code a changé. **Ne jamais pousser
    sans accord explicite.**

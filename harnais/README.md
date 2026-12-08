@@ -66,7 +66,7 @@ barrière automatique, appliquée deux fois :
    dépendance absente du lockfile.
 
 `node --check` ne contrôle que la syntaxe de `server.js` : ni le JavaScript intégré à
-`index-dev.html`, ni un appel à l'API Claude. Ceux-là se vérifient en lançant l'app.
+`index.html`, ni un appel à l'API Claude. Ceux-là se vérifient en lançant l'app.
 
 ⚠️ **`git config core.hooksPath harnais/hooks` n'est pas versionnable** : à refaire sur
 **chaque machine**. Sans ça le hook est présent mais inactif, et rien ne le signale.

@@ -39,16 +39,16 @@ service sans un plan validé.
 
 ## Gotchas critiques
 
-### Tout le dossier du projet est publié sur le web
-`express.static(__dirname)` ([server.js](./server.js)) sert **chaque fichier** du dossier
-(sauf les fichiers cachés comme `.env`).
+### Ne publier que `assets/` — jamais tout le dossier
+[server.js](./server.js) sert la page (`GET /`) et le dossier `assets/`, rien d'autre.
+Jusqu'au 2026-12-08, `express.static(__dirname)` publiait tout le dossier du projet : la clé
+Google Cloud (`credentials/service-account-key.json`) et `.git/` étaient téléchargeables.
 
-**Symptôme** : un fichier déposé dans le dossier se télécharge par son URL. Le 2026-12-08, la
-clé Google Cloud (`credentials/service-account-key.json`) était ainsi accessible : clé
-révoquée, Secret Manager abandonné en production.
-**Règle** : **aucun secret, aucune clé, aucun export dans le dossier du projet** — ni en local
-ni sur le VPS. Les secrets vont dans le `.env` (fichier caché, non servi). Correction de fond
-prévue : voir `roadmap.md`.
+**Symptôme si on y revient** : `https://edukids.pedagokit.be/promptGenerator/server.js`
+répond `200` au lieu de `404`.
+**Règle** : **ne jamais** remettre `express.static` sur la racine du projet ; un nouveau
+fichier public va dans `assets/`. **Aucun secret, aucune clé, aucun export** dans le dossier
+du projet — ni en local ni sur le VPS : les secrets vont dans le `.env`.
 
 ### Un modèle Claude retiré met l'app en panne sans erreur visible
 Les identifiants de modèles sont dans `ClaudeAPI.config.models` ([server.js](./server.js)),
@@ -59,15 +59,6 @@ montrent `not_found_error … was retired`. Vécu du 2026-11-30 au 2026-12-08.
 **Règle** : changer de modèle = vérifier les paramètres acceptés (Haiku 5.5 et Sonnet 5.5
 refusent `temperature`, et la réponse peut commencer par des blocs `thinking`), puis tester
 un vrai appel par type de prompt avant de déployer.
-
-### L'interface n'arrive pas en production
-Sur le VPS, `index-dev.html` a été renommé à la main en `index.html` (adresse de l'API
-retouchée) ; ce fichier n'est pas suivi par git.
-
-**Symptôme** : une modification de `index-dev.html` poussée et déployée ne change rien à
-l'écran en production ; `git pull` peut même échouer si `index-dev.html` a changé.
-**Règle** : tant que le chantier de `roadmap.md` n'est pas livré, **prévenir l'utilisateur**
-dès qu'une tâche touche `index-dev.html`.
 
 ## Mise à jour de `init.md`
 
@@ -86,5 +77,5 @@ Il ne contient **pas** le journal session par session (qui vit dans `harnais/mem
 - **Commentaires** : français
 - **Commits** : anglais, format conventionnel (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`)
 - **Numéro de version** : géré manuellement par l'utilisateur — ne **jamais**
-  l'incrémenter automatiquement (affiché dans `index-dev.html`, « Version 2.0 - 2026 »)
+  l'incrémenter automatiquement (affiché dans `index.html`, « Version 2.0 - 2026 »)
 - **Ne pas modifier `.env`** : il contient la clé API ; c'est l'utilisateur qui l'édite.

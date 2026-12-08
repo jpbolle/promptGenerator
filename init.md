@@ -12,7 +12,7 @@
   formulaire, via l'API Claude.
 - **Statut** : en production (v2.0), utilisée par les apprenants des formations IA de
   l'utilisateur (adolescents et adultes).
-- **Stack** : Node.js + Express (`server.js`), une page HTML monolithique (`index-dev.html`),
+- **Stack** : Node.js + Express (`server.js`), une page HTML monolithique (`index.html`),
   pas de base de données, API Claude en HTTP brut (`fetch`).
 - **Branche** : `main` → GitHub (dépôt **public**). Le push ne déploie pas : déploiement
   manuel sur le VPS (skill `/deploiement`).
@@ -26,6 +26,7 @@
 
 | Élément | Valeur |
 |---|---|
+| Adresse publique | `https://edukids.pedagokit.be/promptGenerator/` (nginx transmet le sous-dossier à Express, port 3000) |
 | Hébergement | VPS Hostinger, terminal web hPanel |
 | Dossier sur le VPS | `/var/www/html/promptGenerator` |
 | Processus PM2 | `prompt-generator` (port 3000, fourni par l'environnement PM2) |
@@ -51,7 +52,7 @@ Le `.env` local doit contenir `USE_SECRET_MANAGER=false` et `CLAUDE_API_KEY=…`
 
 | Module | Route | État | Note |
 |---|---|---|---|
-| Page de l'app | `GET /` (sert `index-dev.html` ; en prod, `index.html` retouché sur le VPS) | livré | 4 onglets, un par type de prompt |
+| Page de l'app | `GET /` (sert `index.html`, identique en local et en ligne) | livré | 4 onglets, un par type de prompt ; l'adresse de l'API est calculée depuis celle de la page |
 | Génération | `POST /api` (`action: generatePrompt`, `promptType`, `formData`) | livré | `PromptGenerator.generateWithClaude` |
 | Santé | `GET /api` | livré | — |
 | Test Claude | `GET /api/test-claude` | livré | Fait un vrai appel (coût minime) ; sert au contrôle après déploiement |
@@ -96,8 +97,8 @@ Les prompts système ne précisent pas la Belgique.
 ### Code
 ```
 server.js        backend Express : ClaudeAPI (appels), PromptGenerator (prompts système), routes
-index-dev.html   frontend complet (HTML + CSS + JS intégrés)
-assets/          logo
+index.html       frontend complet (HTML + CSS + JS intégrés)
+assets/          logo — seul dossier publié avec la page
 ARCHIVE/         ancienne version Google Apps Script (ignorée par git, absente du VPS)
 documentation/   ancienne documentation
 ```

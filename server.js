@@ -20,8 +20,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Servir les fichiers statiques (HTML)
-app.use(express.static(__dirname));
+// Ne publier que les ressources de la page (logo…). Surtout pas tout le dossier :
+// le code, la doc, .git/ et tout fichier déposé là deviendraient téléchargeables
+// (une clé Google a ainsi été exposée jusqu'au 2026-12-08).
+app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 /**
  * Fonction pour récupérer un secret depuis Google Cloud Secret Manager
@@ -508,13 +510,9 @@ app.post('/api', async (req, res) => {
 });
 
 // Route pour servir l'application
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index-dev.html'));
-});
-
-// Route pour la page de test
-app.get('/test', (req, res) => {
-  res.sendFile(path.join(__dirname, 'test.html'));
+// (même page en local et en production : elle calcule elle-même l'adresse de l'API)
+app.get(['/', '/index.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 /**

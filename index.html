@@ -1026,8 +1026,16 @@
                 tutorbot: {},
                 webapp: {}
             },
-            // Configuration API - Mode développement local
-            apiUrl: 'http://localhost:3000/api'
+            // Adresse de l'API calculée depuis l'adresse de la page : la même page
+            // fonctionne en local (/api) et en ligne dans le sous-dossier
+            // (/promptGenerator/api), sans retouche manuelle.
+            apiUrl: (() => {
+                let base = window.location.pathname;
+                if (!base.endsWith('/')) {
+                    base = base.endsWith('.html') ? base.replace(/[^/]*$/, '') : base + '/';
+                }
+                return base + 'api';
+            })()
         };
 
         // Utilitaires
@@ -1737,8 +1745,8 @@
                 AppState.apiUrl = savedApiUrl;
             }
 
-            // Afficher le badge DEV si on est en mode local
-            if (AppState.apiUrl.includes('localhost') || AppState.apiUrl.includes('127.0.0.1')) {
+            // Afficher le badge DEV si la page est ouverte en local
+            if (['localhost', '127.0.0.1'].includes(window.location.hostname)) {
                 document.getElementById('devBadge').classList.add('show');
             }
 

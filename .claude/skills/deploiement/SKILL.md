@@ -20,8 +20,7 @@ Toujours **une étape à la fois**, en attendant le « ok » de l'utilisateur en
    l'accord de l'utilisateur (coût réel).
 2. **Proposer un changement de version — ou pas**, en une ligne avec la raison (gros
    changement → `2.0` → `2.1` ; mineur → `2.0.1`). L'utilisateur tranche. Le numéro est
-   dans `index-dev.html` (« Version 2.0 - 2026 ») — tant que le chantier `index.html` de
-   `roadmap.md` n'est pas livré, il n'arrive pas en production.
+   dans `index.html` (« Version 2.0 - 2026 »).
 3. `git fetch` puis `git status -sb` — vérifier que l'autre Mac n'a pas poussé entre-temps.
 4. Donner la commande de commit (anglais, conventionnel), **en ne nommant que les fichiers
    concernés**. C'est l'utilisateur qui la tape. Puis `git push` — idem.
@@ -33,8 +32,8 @@ Toujours **une étape à la fois**, en attendant le « ok » de l'utilisateur en
    - Si `package.json` a changé : insérer `npm install` après `git pull`.
    - Résultat attendu : `"success":true`. Sinon :
      `pm2 logs prompt-generator --lines 20 --nostream`.
-6. **Si `index-dev.html` a changé** : prévenir l'utilisateur que l'interface **ne part pas**
-   en production (gotcha de `AGENTS.md`), tant que le chantier `index.html` n'est pas livré.
+6. **Si `index.html` a changé** : vérifier aussi dans le navigateur, à
+   `https://edukids.pedagokit.be/promptGenerator/` (rechargement forcé : Ctrl+Maj+R).
 
 ## Checklist post-déploiement
 
@@ -44,4 +43,4 @@ Ces réglages **ne voyagent pas avec le code** :
   (`cd /var/www/html/promptGenerator && nano .env`), puis `pm2 restart prompt-generator`.
 - Modèle Claude changé ? → le test `/api/test-claude` n'appelle que le modèle par défaut
   (Haiku) : générer aussi un prompt TutorBot ou WebApp dans l'app en ligne.
-- Aucun fichier secret dans `/var/www/html/promptGenerator` : tout le dossier est publié.
+- Aucun fichier secret dans `/var/www/html/promptGenerator` (règle de `AGENTS.md`).

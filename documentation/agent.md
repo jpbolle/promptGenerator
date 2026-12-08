@@ -13,7 +13,7 @@
 ```
 promptGenerator/
 ├── server.js              # Backend Node.js/Express (517 lignes)
-├── index-dev.html         # Frontend SPA (1766 lignes)
+├── index.html             # Frontend SPA (≈1770 lignes)
 ├── package.json           # Dépendances npm
 ├── .env                   # Configuration (NE PAS COMMIT)
 ├── .env.example           # Template de configuration
@@ -38,7 +38,7 @@ promptGenerator/
 - **Modèles Claude:** `claude-haiku-5-5` (classique, image) et `claude-sonnet-5-5` (tutorbot, webapp) — effort `medium`, sans `temperature`
 - **Paramètres:** max_tokens=4000, effort=medium
 
-### index-dev.html
+### index.html
 Frontend monolithique avec modules JavaScript intégrés:
 - `AppState` - État global de l'application
 - `TabManager` - Gestion des 4 onglets
@@ -91,7 +91,7 @@ npm start            # Démarrage production
 
 ## Modifications fréquentes
 
-- **Ajouter un type de prompt:** Modifier `systemPrompts` dans server.js + ajouter onglet dans index-dev.html
+- **Ajouter un type de prompt:** Modifier `systemPrompts` dans server.js + ajouter onglet dans index.html
 - **Modifier un system prompt:** Éditer `server.js` section `systemPrompts`
 - **Ajouter un champ de formulaire:** Modifier le HTML de l'onglet concerné + `buildUserPrompt()`
 - **Changer le modèle Claude:** Modifier `models` dans `ClaudeAPI.config` (server.js), un modèle par type de prompt
