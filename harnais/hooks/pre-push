@@ -1,0 +1,46 @@
+#!/bin/sh
+# Hook pre-push — gabarit du harnais.
+#
+# Raison d'être : sur un projet où `git push` déclenche un déploiement en production et où
+# il n'existe pas de suite de tests, la compilation est la SEULE barrière automatique.
+#
+# Installation (à refaire sur CHAQUE machine — cette config n'est pas versionnable) :
+#   git config core.hooksPath harnais/hooks
+#   chmod +x harnais/hooks/pre-push
+#
+# Vérifier qu'il est actif :  git config core.hooksPath   → doit renvoyer "harnais/hooks"
+# Le tester sans pousser   :  harnais/hooks/pre-push      (le script se lance tel quel)
+#
+# Deux vérifications, dans l'ordre :
+#   1. Harnais — la forme des fichiers du harnais, par lint-harnais.sh (voir son en-tête).
+#      Valable sur tout projet.
+#   2. Code — la commande CHECK_CMD ci-dessous. À ADAPTER : remplacer par la vérification
+#      la plus rapide qui attrape le plus d'erreurs sur ce projet (tsc, tests, linter typé…).
+#      Un hook qui ne vérifie rien de sérieux est pire que pas de hook.
+
+# ---- 1. Harnais : forme des fichiers du harnais ----------------------------------------
+# Délégué à lint-harnais.sh (même dossier) : AGENTS.md orphelins, gabarits non remplis,
+# index mémoire qui enfle, en-têtes de SKILL.md cassés. Relançable à la main, sans pousser.
+LINT="$(dirname "$0")/lint-harnais.sh"
+if [ -x "$LINT" ]; then
+  "$LINT" || { echo "[harnais]    Push annulé : corrige, relance $LINT, puis repushe."; exit 1; }
+else
+  echo "[harnais] ⚠️  $LINT absent ou non exécutable — vérification de forme sautée."
+fi
+
+# ---- 2. Code : compilation / tests ----------------------------------------------------
+CHECK_CMD="node --check server.js"
+CHECK_LABEL="syntaxe JavaScript (server.js)"
+
+echo "[harnais] Vérification $CHECK_LABEL avant push (prod)…"
+$CHECK_CMD
+STATUS=$?
+if [ $STATUS -ne 0 ]; then
+  echo ""
+  echo "[harnais] ❌ $CHECK_LABEL a échoué — push annulé (le build de production casserait)."
+  echo "[harnais]    Corrige les erreurs puis repushe."
+  echo "[harnais]    (--no-verify force le push : déconseillé, et jamais sans accord explicite.)"
+  exit $STATUS
+fi
+echo "[harnais] ✅ $CHECK_LABEL OK — push autorisé."
+exit 0

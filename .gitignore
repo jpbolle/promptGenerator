@@ -28,3 +28,15 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Ajouts du harnais (2026-12-08) : secrets, clés, données réelles
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+serviceAccount*.json
+credentials*.json
+*.csv
+*.xlsx
+exports/
